@@ -35,14 +35,25 @@ function getDirectDatabaseUrl(databaseUrl) {
 let PrismaService = class PrismaService extends client_1.PrismaClient {
     pool;
     constructor() {
-        const directUrl = getDirectDatabaseUrl(process.env.DATABASE_URL || '');
+        console.log('[PrismaService] Initializing...');
+        const connectionString = process.env.DATABASE_URL || '';
+        const directUrl = getDirectDatabaseUrl(connectionString);
+        console.log('[PrismaService] Using connection string:', directUrl.replace(/:[^:@]*@/, ':****@'));
         const pool = new pg_1.Pool({ connectionString: directUrl });
         const adapter = new adapter_pg_1.PrismaPg(pool);
         super({ adapter });
         this.pool = pool;
     }
     async onModuleInit() {
-        await this.$connect();
+        console.log('[PrismaService] Connecting to database...');
+        try {
+            await this.$connect();
+            console.log('[PrismaService] Connected successfully');
+        }
+        catch (error) {
+            console.error('[PrismaService] Connection failed:', error);
+            throw error;
+        }
     }
     async onModuleDestroy() {
         await this.$disconnect();

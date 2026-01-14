@@ -11,6 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FeedbackFilterDto = exports.UpdateFeedbackStatusDto = exports.FeedbackStatus = void 0;
 const class_validator_1 = require("class-validator");
+const class_transformer_1 = require("class-transformer");
 const swagger_1 = require("@nestjs/swagger");
 var FeedbackStatus;
 (function (FeedbackStatus) {
@@ -35,6 +36,8 @@ __decorate([
 class FeedbackFilterDto {
     status;
     type;
+    page = 1;
+    limit = 50;
 }
 exports.FeedbackFilterDto = FeedbackFilterDto;
 __decorate([
@@ -49,10 +52,36 @@ __decorate([
 ], FeedbackFilterDto.prototype, "status", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
-        example: 'BUG',
         description: 'Filter by feedback type (BUG, FEATURE, SUPPORT, GENERAL)',
+        example: 'BUG',
     }),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], FeedbackFilterDto.prototype, "type", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Page number (starts from 1)',
+        default: 1,
+        minimum: 1,
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_transformer_1.Type)(() => Number),
+    (0, class_validator_1.IsInt)(),
+    (0, class_validator_1.Min)(1),
+    __metadata("design:type", Number)
+], FeedbackFilterDto.prototype, "page", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Number of items per page',
+        default: 50,
+        minimum: 1,
+        maximum: 100,
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_transformer_1.Type)(() => Number),
+    (0, class_validator_1.IsInt)(),
+    (0, class_validator_1.Min)(1),
+    (0, class_validator_1.Max)(100),
+    __metadata("design:type", Number)
+], FeedbackFilterDto.prototype, "limit", void 0);
 //# sourceMappingURL=update-feedback.dto.js.map

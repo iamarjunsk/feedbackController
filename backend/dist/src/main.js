@@ -13,7 +13,7 @@ async function bootstrap() {
         forbidNonWhitelisted: true,
     }));
     app.enableCors({
-        origin: process.env.CORS_ORIGIN ?? 'http://localhost:3001',
+        origin: process.env.CORS_ORIGIN ?? 'http://localhost:3500',
         credentials: true,
     });
     const config = new swagger_1.DocumentBuilder()

@@ -10,9 +10,9 @@ export declare class ProjectsService {
         description: string | null;
         name: string;
         id: string;
-        apiKey: string;
         createdAt: Date;
         updatedAt: Date;
+        apiKey: string;
         userId: string;
     }>;
     findAll(userId: string): Promise<{
@@ -37,9 +37,9 @@ export declare class ProjectsService {
         description: string | null;
         name: string;
         id: string;
-        apiKey: string;
         createdAt: Date;
         updatedAt: Date;
+        apiKey: string;
         userId: string;
     }>;
     remove(userId: string, projectId: string): Promise<{

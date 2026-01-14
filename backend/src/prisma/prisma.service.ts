@@ -36,7 +36,11 @@ export class PrismaService
   private pool: Pool;
 
   constructor() {
-    const directUrl = getDirectDatabaseUrl(process.env.DATABASE_URL || '');
+    console.log('[PrismaService] Initializing...');
+    const connectionString = process.env.DATABASE_URL || '';
+    const directUrl = getDirectDatabaseUrl(connectionString);
+    console.log('[PrismaService] Using connection string:', directUrl.replace(/:[^:@]*@/, ':****@')); // Mask password
+
     const pool = new Pool({ connectionString: directUrl });
     const adapter = new PrismaPg(pool);
 
@@ -46,7 +50,14 @@ export class PrismaService
   }
 
   async onModuleInit() {
-    await this.$connect();
+    console.log('[PrismaService] Connecting to database...');
+    try {
+      await this.$connect();
+      console.log('[PrismaService] Connected successfully');
+    } catch (error) {
+      console.error('[PrismaService] Connection failed:', error);
+      throw error;
+    }
   }
 
   async onModuleDestroy() {

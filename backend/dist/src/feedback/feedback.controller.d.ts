@@ -18,13 +18,21 @@ export declare class FeedbackController {
             id: string;
         };
     }, projectId: string, filters: FeedbackFilterDto): Promise<{
-        id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        type: import("@prisma/client").$Enums.FeedbackType;
-        title: string;
-        status: import("@prisma/client").$Enums.FeedbackStatus;
-    }[]>;
+        data: {
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            type: import("@prisma/client").$Enums.FeedbackType;
+            title: string;
+            status: import("@prisma/client").$Enums.FeedbackStatus;
+        }[];
+        meta: {
+            total: number;
+            page: number;
+            limit: number;
+            totalPages: number;
+        };
+    }>;
     getStats(req: {
         user: {
             id: string;

@@ -48,6 +48,9 @@ model Feedback {
   @@index([projectId])
   @@index([type])
   @@index([status])
+  @@index([projectId, createdAt])
+  @@index([projectId, status])
+  @@index([projectId, type])
 }
 
 enum FeedbackType {

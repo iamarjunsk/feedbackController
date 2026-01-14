@@ -29,7 +29,14 @@ let FeedbackController = class FeedbackController {
         return this.feedbackService.create(req.project, dto);
     }
     findAll(req, projectId, filters) {
-        return this.feedbackService.findAllByProject(req.user.id, projectId, filters);
+        console.log(`[findAll] projectId: ${projectId}, filters:`, filters);
+        try {
+            return this.feedbackService.findAllByProject(req.user.id, projectId, filters);
+        }
+        catch (error) {
+            console.error('[findAll] Error:', error);
+            throw error;
+        }
     }
     getStats(req, projectId) {
         return this.feedbackService.getStats(req.user.id, projectId);
@@ -87,22 +94,23 @@ __decorate([
         status: 200,
         description: 'List of feedback items',
         schema: {
-            example: [
-                {
-                    id: 'f1b2c3d4-e5f6-7890-abcd-ef1234567890',
-                    type: 'BUG',
-                    title: 'Login button not working',
-                    status: 'NEW',
-                    createdAt: '2024-01-15T10:30:00.000Z',
+            example: {
+                data: [
+                    {
+                        id: 'f1b2c3d4-e5f6-7890-abcd-ef1234567890',
+                        type: 'BUG',
+                        title: 'Login button not working',
+                        status: 'NEW',
+                        createdAt: '2024-01-15T10:30:00.000Z',
+                    },
+                ],
+                meta: {
+                    total: 100,
+                    page: 1,
+                    limit: 50,
+                    totalPages: 2,
                 },
-                {
-                    id: 'f2b3c4d5-e6f7-8901-bcde-f12345678901',
-                    type: 'FEATURE',
-                    title: 'Add dark mode',
-                    status: 'IN_PROGRESS',
-                    createdAt: '2024-01-14T09:00:00.000Z',
-                },
-            ],
+            },
         },
     }),
     __param(0, (0, common_1.Request)()),

@@ -10,4 +10,6 @@ export declare class UpdateFeedbackStatusDto {
 export declare class FeedbackFilterDto {
     status?: FeedbackStatus;
     type?: string;
+    page?: number;
+    limit?: number;
 }

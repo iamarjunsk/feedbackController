@@ -14,33 +14,41 @@ export declare class FeedbackService {
         createdAt: Date;
     }>;
     findAllByProject(userId: string, projectId: string, filters?: FeedbackFilterDto): Promise<{
-        type: import("@prisma/client").$Enums.FeedbackType;
-        title: string;
-        status: import("@prisma/client").$Enums.FeedbackStatus;
-        id: string;
-        createdAt: Date;
-        updatedAt: Date;
-    }[]>;
+        data: {
+            id: string;
+            type: import("@prisma/client").$Enums.FeedbackType;
+            title: string;
+            status: import("@prisma/client").$Enums.FeedbackStatus;
+            createdAt: Date;
+            updatedAt: Date;
+        }[];
+        meta: {
+            total: number;
+            page: number;
+            limit: number;
+            totalPages: number;
+        };
+    }>;
     findOne(userId: string, projectId: string, feedbackId: string): Promise<{
+        id: string;
         type: import("@prisma/client").$Enums.FeedbackType;
         title: string;
+        content: string;
         status: import("@prisma/client").$Enums.FeedbackStatus;
-        id: string;
+        metadata: import("@prisma/client/runtime/client").JsonValue | null;
         createdAt: Date;
         updatedAt: Date;
-        content: string;
-        metadata: import("@prisma/client/runtime/client").JsonValue | null;
         projectId: string;
     }>;
     updateStatus(userId: string, projectId: string, feedbackId: string, status: FeedbackStatus): Promise<{
+        id: string;
         type: import("@prisma/client").$Enums.FeedbackType;
         title: string;
+        content: string;
         status: import("@prisma/client").$Enums.FeedbackStatus;
-        id: string;
+        metadata: import("@prisma/client/runtime/client").JsonValue | null;
         createdAt: Date;
         updatedAt: Date;
-        content: string;
-        metadata: import("@prisma/client/runtime/client").JsonValue | null;
         projectId: string;
     }>;
     getStats(userId: string, projectId: string): Promise<{

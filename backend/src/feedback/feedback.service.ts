@@ -37,16 +37,26 @@ export class FeedbackService {
   }
 
   async findAllByProject(userId: string, projectId: string, filters?: FeedbackFilterDto) {
+    console.log(`[FeedbackService] findAllByProject: userId=${userId}, projectId=${projectId}`);
+    
     // Verify project ownership
-    const project = await this.prisma.project.findUnique({
-      where: { id: projectId },
-    });
+    let project;
+    try {
+      project = await this.prisma.project.findUnique({
+        where: { id: projectId },
+      });
+      console.log(`[FeedbackService] Project found:`, project ? project.id : 'null');
+    } catch (err) {
+      console.error(`[FeedbackService] Error finding project:`, err);
+      throw err;
+    }
 
     if (!project) {
       throw new NotFoundException('Project not found');
     }
 
     if (project.userId !== userId) {
+      console.warn(`[FeedbackService] Access denied: Project owner ${project.userId} !== Request user ${userId}`);
       throw new ForbiddenException('You do not have access to this project');
     }
 
@@ -64,18 +74,44 @@ export class FeedbackService {
       where.type = filters.type as unknown as PrismaFeedbackType;
     }
 
-    return this.prisma.feedback.findMany({
-      where,
-      orderBy: { createdAt: 'desc' },
-      select: {
-        id: true,
-        type: true,
-        title: true,
-        status: true,
-        createdAt: true,
-        updatedAt: true,
-      },
-    });
+    console.log(`[FeedbackService] Querying feedback with where:`, JSON.stringify(where));
+
+    try {
+      const page = filters?.page || 1;
+      const limit = filters?.limit || 50;
+      const skip = (page - 1) * limit;
+
+      const [feedbacks, total] = await Promise.all([
+        this.prisma.feedback.findMany({
+          where,
+          orderBy: { createdAt: 'desc' },
+          skip,
+          take: limit,
+          select: {
+            id: true,
+            type: true,
+            title: true,
+            status: true,
+            createdAt: true,
+            updatedAt: true,
+          },
+        }),
+        this.prisma.feedback.count({ where }),
+      ]);
+      console.log(`[FeedbackService] Found ${feedbacks.length} items (Total: ${total})`);
+      return {
+        data: feedbacks,
+        meta: {
+          total,
+          page,
+          limit,
+          totalPages: Math.ceil(total / limit),
+        },
+      };
+    } catch (err) {
+      console.error(`[FeedbackService] Error querying feedback:`, err);
+      throw err;
+    }
   }
 
   async findOne(userId: string, projectId: string, feedbackId: string) {
