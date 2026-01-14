@@ -19,11 +19,11 @@ export declare class FeedbackController {
         };
     }, projectId: string, filters: FeedbackFilterDto): Promise<{
         data: {
+            type: import("@prisma/client").$Enums.FeedbackType;
+            title: string;
             id: string;
             createdAt: Date;
             updatedAt: Date;
-            type: import("@prisma/client").$Enums.FeedbackType;
-            title: string;
             status: import("@prisma/client").$Enums.FeedbackStatus;
         }[];
         meta: {
@@ -47,14 +47,14 @@ export declare class FeedbackController {
             id: string;
         };
     }, projectId: string, id: string): Promise<{
+        type: import("@prisma/client").$Enums.FeedbackType;
+        title: string;
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        type: import("@prisma/client").$Enums.FeedbackType;
-        title: string;
         content: string;
-        status: import("@prisma/client").$Enums.FeedbackStatus;
         metadata: import("@prisma/client/runtime/client").JsonValue | null;
+        status: import("@prisma/client").$Enums.FeedbackStatus;
         projectId: string;
     }>;
     updateStatus(req: {
@@ -62,14 +62,14 @@ export declare class FeedbackController {
             id: string;
         };
     }, projectId: string, id: string, dto: UpdateFeedbackStatusDto): Promise<{
+        type: import("@prisma/client").$Enums.FeedbackType;
+        title: string;
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        type: import("@prisma/client").$Enums.FeedbackType;
-        title: string;
         content: string;
-        status: import("@prisma/client").$Enums.FeedbackStatus;
         metadata: import("@prisma/client/runtime/client").JsonValue | null;
+        status: import("@prisma/client").$Enums.FeedbackStatus;
         projectId: string;
     }>;
 }

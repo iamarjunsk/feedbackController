@@ -15,12 +15,12 @@ export declare class FeedbackService {
     }>;
     findAllByProject(userId: string, projectId: string, filters?: FeedbackFilterDto): Promise<{
         data: {
-            id: string;
             type: import("@prisma/client").$Enums.FeedbackType;
             title: string;
-            status: import("@prisma/client").$Enums.FeedbackStatus;
+            id: string;
             createdAt: Date;
             updatedAt: Date;
+            status: import("@prisma/client").$Enums.FeedbackStatus;
         }[];
         meta: {
             total: number;
@@ -30,25 +30,25 @@ export declare class FeedbackService {
         };
     }>;
     findOne(userId: string, projectId: string, feedbackId: string): Promise<{
-        id: string;
         type: import("@prisma/client").$Enums.FeedbackType;
         title: string;
-        content: string;
-        status: import("@prisma/client").$Enums.FeedbackStatus;
-        metadata: import("@prisma/client/runtime/client").JsonValue | null;
+        id: string;
         createdAt: Date;
         updatedAt: Date;
+        content: string;
+        metadata: import("@prisma/client/runtime/client").JsonValue | null;
+        status: import("@prisma/client").$Enums.FeedbackStatus;
         projectId: string;
     }>;
     updateStatus(userId: string, projectId: string, feedbackId: string, status: FeedbackStatus): Promise<{
-        id: string;
         type: import("@prisma/client").$Enums.FeedbackType;
         title: string;
-        content: string;
-        status: import("@prisma/client").$Enums.FeedbackStatus;
-        metadata: import("@prisma/client/runtime/client").JsonValue | null;
+        id: string;
         createdAt: Date;
         updatedAt: Date;
+        content: string;
+        metadata: import("@prisma/client/runtime/client").JsonValue | null;
+        status: import("@prisma/client").$Enums.FeedbackStatus;
         projectId: string;
     }>;
     getStats(userId: string, projectId: string): Promise<{
