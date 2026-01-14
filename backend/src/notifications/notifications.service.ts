@@ -23,7 +23,7 @@ export class NotificationsService {
 
     try {
       await this.mailerService.sendMail({
-        to: this.configService.get<string>('MAIL_FROM'),
+        to: (project as any).user.email,
         subject: `🐛 New Bug Report: ${feedback.title}`,
         html: `
           <h2>New Bug Report in ${project.name}</h2>

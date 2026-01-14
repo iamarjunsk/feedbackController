@@ -25,6 +25,7 @@ let ApiKeyGuard = class ApiKeyGuard {
         }
         const project = await this.prisma.project.findUnique({
             where: { apiKey },
+            include: { user: true },
         });
         if (!project) {
             throw new common_1.UnauthorizedException('Invalid API key');

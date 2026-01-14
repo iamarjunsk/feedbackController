@@ -30,7 +30,7 @@ let NotificationsService = NotificationsService_1 = class NotificationsService {
         }
         try {
             await this.mailerService.sendMail({
-                to: this.configService.get('MAIL_FROM'),
+                to: project.user.email,
                 subject: `🐛 New Bug Report: ${feedback.title}`,
                 html: `
           <h2>New Bug Report in ${project.name}</h2>
