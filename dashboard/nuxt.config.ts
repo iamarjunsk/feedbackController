@@ -7,6 +7,11 @@ export default defineNuxtConfig({
     port: 3500,
     host: '0.0.0.0',
   },
+  runtimeConfig: {
+    public: {
+      apiBase: 'http://localhost:3000',
+    },
+  },
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {

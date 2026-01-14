@@ -2,8 +2,8 @@ export const useApi = () => {
   const config = useRuntimeConfig();
   const router = useRouter();
   
-  // Base URL for API - hardcoded for MVP, ideally from config
-  const baseURL = 'http://localhost:3000';
+  // Base URL for API - from config
+  const baseURL = config.public.apiBase;
 
   const request = async <T>(url: string, options: any = {}) => {
     const token = localStorage.getItem('token');

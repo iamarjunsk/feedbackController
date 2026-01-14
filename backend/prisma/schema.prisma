@@ -66,3 +66,21 @@ enum FeedbackStatus {
   RESOLVED
   CLOSED
 }
+
+model EmailLog {
+  id        String      @id @default(uuid())
+  recipient String
+  subject   String
+  status    EmailStatus
+  error     String?
+  metadata  Json?
+  createdAt DateTime    @default(now())
+
+  @@index([status])
+}
+
+enum EmailStatus {
+  SENT
+  FAILED
+  SKIPPED
+}
