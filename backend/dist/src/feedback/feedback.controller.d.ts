@@ -45,8 +45,8 @@ export declare class FeedbackController {
         type: import("@prisma/client").$Enums.FeedbackType;
         title: string;
         content: string;
-        metadata: import("@prisma/client/runtime/client").JsonValue | null;
         status: import("@prisma/client").$Enums.FeedbackStatus;
+        metadata: import("@prisma/client/runtime/client").JsonValue | null;
         projectId: string;
     }>;
     updateStatus(req: {
@@ -60,8 +60,8 @@ export declare class FeedbackController {
         type: import("@prisma/client").$Enums.FeedbackType;
         title: string;
         content: string;
-        metadata: import("@prisma/client/runtime/client").JsonValue | null;
         status: import("@prisma/client").$Enums.FeedbackStatus;
+        metadata: import("@prisma/client/runtime/client").JsonValue | null;
         projectId: string;
     }>;
 }

@@ -14,33 +14,33 @@ export declare class FeedbackService {
         createdAt: Date;
     }>;
     findAllByProject(userId: string, projectId: string, filters?: FeedbackFilterDto): Promise<{
-        id: string;
-        createdAt: Date;
-        updatedAt: Date;
         type: import("@prisma/client").$Enums.FeedbackType;
         title: string;
         status: import("@prisma/client").$Enums.FeedbackStatus;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
     }[]>;
     findOne(userId: string, projectId: string, feedbackId: string): Promise<{
+        type: import("@prisma/client").$Enums.FeedbackType;
+        title: string;
+        status: import("@prisma/client").$Enums.FeedbackStatus;
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        type: import("@prisma/client").$Enums.FeedbackType;
-        title: string;
         content: string;
         metadata: import("@prisma/client/runtime/client").JsonValue | null;
-        status: import("@prisma/client").$Enums.FeedbackStatus;
         projectId: string;
     }>;
     updateStatus(userId: string, projectId: string, feedbackId: string, status: FeedbackStatus): Promise<{
+        type: import("@prisma/client").$Enums.FeedbackType;
+        title: string;
+        status: import("@prisma/client").$Enums.FeedbackStatus;
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        type: import("@prisma/client").$Enums.FeedbackType;
-        title: string;
         content: string;
         metadata: import("@prisma/client/runtime/client").JsonValue | null;
-        status: import("@prisma/client").$Enums.FeedbackStatus;
         projectId: string;
     }>;
     getStats(userId: string, projectId: string): Promise<{

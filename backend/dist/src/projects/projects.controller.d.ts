@@ -9,12 +9,12 @@ export declare class ProjectsController {
         };
     }, dto: CreateProjectDto): Promise<{
         feedbackCount: number;
-        name: string;
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
+        name: string;
         description: string | null;
         apiKey: string;
+        createdAt: Date;
+        updatedAt: Date;
         userId: string;
     }>;
     findAll(req: {
@@ -48,12 +48,12 @@ export declare class ProjectsController {
             id: string;
         };
     }, id: string, dto: UpdateProjectDto): Promise<{
-        name: string;
         id: string;
-        createdAt: Date;
-        updatedAt: Date;
+        name: string;
         description: string | null;
         apiKey: string;
+        createdAt: Date;
+        updatedAt: Date;
         userId: string;
     }>;
     remove(req: {

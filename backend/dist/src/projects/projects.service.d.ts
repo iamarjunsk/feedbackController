@@ -7,12 +7,12 @@ export declare class ProjectsService {
     constructor(prisma: PrismaService, authService: AuthService);
     create(userId: string, dto: CreateProjectDto): Promise<{
         feedbackCount: number;
+        description: string | null;
         name: string;
         id: string;
+        apiKey: string;
         createdAt: Date;
         updatedAt: Date;
-        description: string | null;
-        apiKey: string;
         userId: string;
     }>;
     findAll(userId: string): Promise<{
@@ -34,12 +34,12 @@ export declare class ProjectsService {
         updatedAt: Date;
     }>;
     update(userId: string, projectId: string, dto: UpdateProjectDto): Promise<{
+        description: string | null;
         name: string;
         id: string;
+        apiKey: string;
         createdAt: Date;
         updatedAt: Date;
-        description: string | null;
-        apiKey: string;
         userId: string;
     }>;
     remove(userId: string, projectId: string): Promise<{

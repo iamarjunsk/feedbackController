@@ -11,6 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateFeedbackDto = exports.FeedbackType = void 0;
 const class_validator_1 = require("class-validator");
+const swagger_1 = require("@nestjs/swagger");
 var FeedbackType;
 (function (FeedbackType) {
     FeedbackType["BUG"] = "BUG";
@@ -26,20 +27,43 @@ class CreateFeedbackDto {
 }
 exports.CreateFeedbackDto = CreateFeedbackDto;
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        enum: FeedbackType,
+        example: FeedbackType.BUG,
+        description: 'Type of feedback',
+    }),
     (0, class_validator_1.IsEnum)(FeedbackType),
     __metadata("design:type", String)
 ], CreateFeedbackDto.prototype, "type", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        example: 'Login button not working',
+        description: 'Short title for the feedback',
+        maxLength: 200,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.MaxLength)(200),
     __metadata("design:type", String)
 ], CreateFeedbackDto.prototype, "title", void 0);
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        example: 'When I click the login button on the homepage, nothing happens. I am using Chrome on macOS.',
+        description: 'Detailed feedback content',
+        maxLength: 5000,
+    }),
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.MaxLength)(5000),
     __metadata("design:type", String)
 ], CreateFeedbackDto.prototype, "content", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        example: {
+            url: 'https://example.com/login',
+            browser: 'Chrome 120',
+            userId: 'user-123',
+        },
+        description: 'Additional metadata about the feedback',
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsObject)(),
     __metadata("design:type", Object)

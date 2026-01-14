@@ -11,6 +11,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FeedbackFilterDto = exports.UpdateFeedbackStatusDto = exports.FeedbackStatus = void 0;
 const class_validator_1 = require("class-validator");
+const swagger_1 = require("@nestjs/swagger");
 var FeedbackStatus;
 (function (FeedbackStatus) {
     FeedbackStatus["NEW"] = "NEW";
@@ -23,6 +24,11 @@ class UpdateFeedbackStatusDto {
 }
 exports.UpdateFeedbackStatusDto = UpdateFeedbackStatusDto;
 __decorate([
+    (0, swagger_1.ApiProperty)({
+        enum: FeedbackStatus,
+        example: FeedbackStatus.IN_PROGRESS,
+        description: 'New status for the feedback',
+    }),
     (0, class_validator_1.IsEnum)(FeedbackStatus),
     __metadata("design:type", String)
 ], UpdateFeedbackStatusDto.prototype, "status", void 0);
@@ -32,11 +38,20 @@ class FeedbackFilterDto {
 }
 exports.FeedbackFilterDto = FeedbackFilterDto;
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        enum: FeedbackStatus,
+        example: FeedbackStatus.NEW,
+        description: 'Filter by feedback status',
+    }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsEnum)(FeedbackStatus),
     __metadata("design:type", String)
 ], FeedbackFilterDto.prototype, "status", void 0);
 __decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        example: 'BUG',
+        description: 'Filter by feedback type (BUG, FEATURE, SUPPORT, GENERAL)',
+    }),
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], FeedbackFilterDto.prototype, "type", void 0);
