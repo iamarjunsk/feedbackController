@@ -3,6 +3,8 @@ import { MailerModule } from '@nestjs-modules/mailer';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { NotificationsService } from './notifications.service';
 
+import { NotificationsController } from './notifications.controller';
+
 @Module({
   imports: [
     MailerModule.forRootAsync({
@@ -24,6 +26,7 @@ import { NotificationsService } from './notifications.service';
       }),
     }),
   ],
+  controllers: [NotificationsController],
   providers: [NotificationsService],
   exports: [NotificationsService],
 })

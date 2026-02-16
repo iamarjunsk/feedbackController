@@ -31,6 +31,7 @@ const handleLogout = () => {
 
         <nav class="nav-links" v-if="isLoggedIn">
           <NuxtLink to="/dashboard" class="nav-item" active-class="active">Dashboard</NuxtLink>
+          <NuxtLink to="/email-logs" class="nav-item" active-class="active">Email Logs</NuxtLink>
         </nav>
 
         <div class="nav-actions">
